@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paulo Vásquez Bustos — Astrophysicist</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#030a1f;--bg2:#050e28;--navy:#080f2a;
+  --gold:#c8a96e;--gold2:#e8c98e;--teal:#4fd1c5;
+  --rose:#e07b8a;--white:#eef2ff;--muted:rgba(238,242,255,0.5);
+  --faint:rgba(238,242,255,0.12);--card:rgba(255,255,255,0.03);
+  --border:rgba(200,169,110,0.18);
+  --font-display:'Cormorant Garamond',serif;
+  --font-body:'Outfit',sans-serif;--font-mono:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:var(--font-body);font-weight:300;line-height:1.7;overflow-x:hidden;cursor:none}
+.cursor{position:fixed;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s;mix-blend-mode:difference}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.15s cubic-bezier(.23,1,.32,1);opacity:0.5}
+#starfield{position:fixed;inset:0;z-index:0;pointer-events:none}
+.nebula-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 10% 20%,rgba(60,30,120,0.15) 0%,transparent 60%),radial-gradient(ellipse 60% 80% at 90% 80%,rgba(20,80,120,0.12) 0%,transparent 60%),radial-gradient(ellipse 40% 40% at 50% 50%,rgba(80,20,60,0.08) 0%,transparent 70%)}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 5vw;background:rgba(3,10,31,0.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--font-display);font-size:1.3rem;font-weight:600;letter-spacing:0.04em;color:var(--white);text-decoration:none}
+.nav-logo span{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:0.5rem}
+.nav-items{display:flex;gap:0.2rem;list-style:none;align-items:center}
+.nav-items a{display:flex;flex-direction:column;align-items:center;gap:0.2rem;text-decoration:none;color:var(--muted);font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.45rem 0.7rem;border-radius:8px;transition:all 0.2s;font-weight:400}
+.nav-items a:hover{color:var(--gold);background:var(--faint)}
+.nav-icon{width:20px;height:20px;opacity:0.7;transition:opacity 0.2s}
+.nav-items a:hover .nav-icon{opacity:1}
+
+/* LANG TOGGLE */
+.lang-btn{background:transparent;border:1px solid rgba(238,242,255,0.2);color:var(--muted);padding:0.45rem 1rem;border-radius:100px;font-size:0.72rem;letter-spacing:0.12em;cursor:pointer;font-family:var(--font-mono);transition:all 0.2s;display:flex;align-items:center;gap:0.4rem;white-space:nowrap}
+.lang-btn:hover{border-color:var(--gold);color:var(--gold)}
+.lang-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+/* ── HERO ── */
+section,div.hero-wrap{position:relative;z-index:1}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 8vw 5rem;position:relative;z-index:1}
+.hero-eyebrow{font-family:var(--font-mono);font-size:0.76rem;letter-spacing:0.22em;color:var(--teal);text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:0.8rem;animation:fadein 1s ease both}
+.hero-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--teal)}
+.hero-name{font-family:var(--font-display);font-size:clamp(3.5rem,9vw,8rem);font-weight:300;line-height:0.95;letter-spacing:-0.02em;margin-bottom:0.5rem;animation:fadein 1s 0.1s ease both}
+.hero-name em{color:var(--gold);font-style:italic}
+.hero-title{font-family:var(--font-display);font-size:clamp(1rem,2.2vw,1.5rem);font-weight:300;font-style:italic;color:var(--muted);margin-bottom:2rem;animation:fadein 1s 0.2s ease both}
+.hero-desc{font-size:1rem;max-width:560px;color:rgba(238,242,255,0.65);line-height:1.8;margin-bottom:3rem;animation:fadein 1s 0.3s ease both}
+.hero-chips{display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:2rem;animation:fadein 1s 0.35s ease both}
+.chip{background:var(--faint);border:1px solid var(--border);padding:0.4rem 1rem;border-radius:100px;font-size:0.78rem;color:var(--gold2);font-weight:300;letter-spacing:0.04em}
+.current-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(79,209,197,0.1);border:1px solid rgba(79,209,197,0.3);color:var(--teal);font-size:0.7rem;padding:0.35rem 0.9rem;border-radius:100px;font-family:var(--font-mono);letter-spacing:0.08em;margin-bottom:1.5rem;animation:fadein 1s 0.4s ease both}
+.current-badge::before{content:'';display:block;width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+.hero-links{display:flex;gap:1rem;flex-wrap:wrap;animation:fadein 1s 0.5s ease both}
+.btn{padding:0.8rem 2rem;border-radius:100px;font-size:0.86rem;font-weight:400;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;transition:all 0.25s;display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--font-body)}
+.btn-primary{background:var(--gold);color:#030a1f;border:1px solid var(--gold)}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 30px rgba(200,169,110,0.3)}
+.btn-ghost{background:transparent;color:var(--white);border:1px solid rgba(238,242,255,0.2)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);animation:bounce 2s infinite}
+.scroll-hint svg{width:16px;opacity:0.4}
+
+/* ── SECTION COMMON ── */
+.s-wrap{max-width:1100px;margin:0 auto;padding:6rem 5vw;position:relative;z-index:1}
+.s-label{font-family:var(--font-mono);font-size:0.7rem;color:var(--teal);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.8rem;display:flex;align-items:center;gap:0.7rem}
+.s-label::before{content:'';display:block;width:22px;height:1px;background:var(--teal)}
+h2{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.2rem);font-weight:300;letter-spacing:-0.01em;line-height:1.15;margin-bottom:1rem}
+h2 em{color:var(--gold);font-style:italic}
+.s-rule{width:100%;height:1px;background:linear-gradient(90deg,var(--border),transparent);margin-bottom:3rem}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.ri-list{display:flex;flex-direction:column;gap:0.6rem;margin-top:1.5rem}
+.ri-item{display:flex;align-items:flex-start;gap:0.8rem;padding:0.9rem 1.2rem;background:var(--card);border:1px solid var(--border);border-radius:12px;font-size:0.88rem;color:rgba(238,242,255,0.75);transition:border-color 0.2s}
+.ri-item:hover{border-color:rgba(200,169,110,0.4)}
+.ri-icon{font-size:1.1rem;flex-shrink:0}
+.contact-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;margin-top:1.5rem}
+.contact-card-title{font-family:var(--font-display);font-size:1.3rem;font-weight:300;margin-bottom:1.2rem;color:var(--gold2)}
+.contact-row{display:flex;align-items:center;gap:0.8rem;padding:0.6rem 0;border-bottom:1px solid var(--faint);font-size:0.86rem;color:var(--muted);text-decoration:none;transition:color 0.2s}
+.contact-row:last-child{border-bottom:none}
+.contact-row:hover{color:var(--gold)}
+.contact-row svg{width:15px;flex-shrink:0;opacity:0.6}
+.profile-chips{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--faint)}
+.pchip{background:var(--faint);border:1px solid var(--border);border-radius:6px;padding:0.3rem 0.7rem;font-size:0.72rem;font-family:var(--font-mono);color:var(--teal)}
+
+/* ── TIMELINE ── */
+.timeline{position:relative;padding-left:2.5rem;display:flex;flex-direction:column;gap:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0.5rem;bottom:0;width:1px;background:linear-gradient(to bottom,var(--gold),transparent)}
+.tl-item{position:relative}
+.tl-dot{position:absolute;left:-2.5rem;top:0.4rem;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);transform:translateX(calc(-5.5px + 0.5px));transition:background 0.2s}
+.tl-item:hover .tl-dot{background:var(--gold)}
+.tl-date{font-family:var(--font-mono);font-size:0.7rem;color:var(--teal);letter-spacing:0.1em;margin-bottom:0.3rem}
+.tl-degree{font-family:var(--font-display);font-size:1.15rem;font-weight:400;color:var(--white);margin-bottom:0.2rem}
+.tl-place{font-size:0.83rem;color:var(--gold2);margin-bottom:0.4rem}
+.tl-thesis{font-size:0.8rem;color:var(--muted);font-style:italic;line-height:1.6}
+.subsection-title{font-family:var(--font-display);font-size:1.5rem;font-weight:300;color:var(--gold2);margin-bottom:1.2rem;margin-top:3rem}
+.grants-list{display:flex;flex-direction:column;gap:0.8rem}
+.grant-item{display:flex;align-items:flex-start;gap:1.2rem;padding:1rem 1.4rem;background:var(--card);border:1px solid var(--border);border-radius:10px;transition:border-color 0.2s}
+.grant-item:hover{border-color:rgba(200,169,110,0.35)}
+.grant-year{font-family:var(--font-mono);font-size:0.73rem;color:var(--teal);min-width:3.5rem;letter-spacing:0.04em;padding-top:0.1rem}
+.grant-name{font-size:0.87rem;color:var(--white)}
+.grant-org{font-size:0.75rem;color:var(--muted);margin-top:0.15rem}
+
+/* ── PUBLICATIONS ── */
+.pub-header{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.pub-list{display:flex;flex-direction:column;gap:1rem}
+.pub-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem 1.8rem;display:grid;grid-template-columns:auto 1fr auto;gap:1.2rem;align-items:start;transition:all 0.2s;text-decoration:none;color:inherit}
+.pub-card:hover{border-color:rgba(200,169,110,0.4);transform:translateX(4px)}
+.pub-num{font-family:var(--font-display);font-size:2.5rem;font-weight:300;color:rgba(200,169,110,0.2);line-height:1}
+.pub-title{font-size:0.93rem;font-weight:400;color:var(--white);line-height:1.55;margin-bottom:0.4rem}
+.pub-authors{font-size:0.78rem;color:var(--muted);font-style:italic;margin-bottom:0.3rem}
+.pub-journal{font-family:var(--font-mono);font-size:0.7rem;color:var(--teal);letter-spacing:0.06em}
+.pub-badge{background:rgba(79,209,197,0.1);border:1px solid rgba(79,209,197,0.25);color:var(--teal);font-size:0.68rem;padding:0.3rem 0.7rem;border-radius:100px;white-space:nowrap;font-family:var(--font-mono);align-self:start}
+
+/* ── CONFERENCES ── */
+.conf-year-group{margin-bottom:2.5rem}
+.conf-year-label{font-family:var(--font-display);font-size:2rem;font-weight:300;color:rgba(200,169,110,0.3);border-bottom:1px solid var(--faint);padding-bottom:0.5rem;margin-bottom:1rem}
+.conf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0.8rem}
+.conf-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;transition:border-color 0.2s}
+.conf-item:hover{border-color:rgba(200,169,110,0.35)}
+.conf-name{color:var(--white);font-size:0.85rem;margin-bottom:0.3rem}
+.conf-meta{font-size:0.73rem;color:var(--muted);display:flex;gap:0.8rem;align-items:center}
+.conf-type{background:rgba(224,123,138,0.15);border:1px solid rgba(224,123,138,0.25);color:var(--rose);font-size:0.62rem;padding:0.15rem 0.5rem;border-radius:100px;font-family:var(--font-mono)}
+.conf-type.poster{background:rgba(79,209,197,0.1);border-color:rgba(79,209,197,0.25);color:var(--teal)}
+.schools-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:0.8rem}
+.school-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;display:flex;align-items:flex-start;gap:0.8rem;transition:border-color 0.2s}
+.school-item:hover{border-color:rgba(200,169,110,0.35)}
+.school-year{font-family:var(--font-mono);font-size:0.68rem;color:var(--teal);min-width:2.5rem;margin-top:0.1rem}
+.school-name{font-size:0.84rem;color:var(--white);margin-bottom:0.1rem}
+.school-loc{font-size:0.73rem;color:var(--muted)}
+
+/* ── CODE ── */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem}
+.skill-card-title{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);font-family:var(--font-mono);margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:0.5rem}
+.skill-tag{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:0.32rem 0.7rem;font-size:0.78rem;color:rgba(238,242,255,0.7);font-family:var(--font-mono);transition:all 0.15s}
+.skill-tag:hover{background:rgba(200,169,110,0.08);border-color:var(--border);color:var(--gold2)}
+.outreach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.outreach-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;transition:border-color 0.2s}
+.outreach-card:hover{border-color:rgba(200,169,110,0.35)}
+.outreach-icon{font-size:1.7rem;margin-bottom:0.6rem;display:block}
+.outreach-title{font-size:0.88rem;color:var(--white);margin-bottom:0.3rem;font-weight:400}
+.outreach-desc{font-size:0.77rem;color:var(--muted);line-height:1.6}
+
+/* ── HOBBIES ── */
+.hobbies-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem}
+.hobby-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem 1.5rem;text-align:center;transition:all 0.25s;position:relative;overflow:hidden}
+.hobby-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 100%,var(--gc,transparent),transparent 70%);opacity:0;transition:opacity 0.3s}
+.hobby-card:hover::before{opacity:1}
+.hobby-card:hover{transform:translateY(-4px);border-color:rgba(200,169,110,0.35)}
+.hobby-icon{font-size:2.8rem;margin-bottom:0.8rem;display:block}
+.hobby-name{font-family:var(--font-display);font-size:1.2rem;font-weight:400;color:var(--white);margin-bottom:0.4rem}
+.hobby-desc{font-size:0.78rem;color:var(--muted);line-height:1.6}
+
+/* ── DIVIDER ── */
+.astro-div{display:flex;align-items:center;gap:1.5rem;padding:1.5rem 5vw;max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.astro-div::before,.astro-div::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border))}
+.astro-div::after{background:linear-gradient(90deg,var(--border),transparent)}
+.astro-div svg{flex-shrink:0;opacity:0.35;width:26px}
+
+/* ── FOOTER ── */
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2.5rem 5vw;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem;max-width:1100px;margin:0 auto}
+.footer-logo{font-family:var(--font-display);font-size:1.1rem;font-weight:300;color:var(--muted)}
+.footer-logo span{color:var(--gold)}
+footer p{font-size:0.78rem;color:rgba(238,242,255,0.3);font-family:var(--font-mono)}
+.footer-links{display:flex;gap:1.2rem;list-style:none}
+.footer-links a{font-size:0.76rem;color:var(--muted);text-decoration:none;letter-spacing:0.06em;transition:color 0.2s}
+.footer-links a:hover{color:var(--gold)}
+
+/* ── ANIMATIONS ── */
+@keyframes fadein{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+.reveal{opacity:0;transform:translateY(24px);transition:all 0.7s cubic-bezier(.23,1,.32,1)}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .about-grid{grid-template-columns:1fr;gap:2rem}
+  .nav-items a span{display:none}
+  .hero-name{font-size:clamp(2.5rem,10vw,4.5rem)}
+}
+
+/* ── LANG TRANSITION ── */
+[data-i18n]{transition:opacity 0.15s}
+.lang-changing [data-i18n]{opacity:0}
+</style>
+<link rel="icon" type="image/png" href="data:image/png;base64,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" />
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<canvas id="starfield"></canvas>
+<div class="nebula-bg"></div>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="index.html" class="nav-logo" style="display:inline-flex;align-items:center;gap:8px;"><span style="font-size:1.1rem;">←</span> Auroraclass</a>
+  <a href="#top" class="nav-logo" style="flex:1;text-align:center;">Paulo <span>Vásquez</span></a>
+  <div class="nav-right">
+    <ul class="nav-items">
+      <li><a href="#about">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+        <span data-i18n="nav-about">About</span>
+      </a></li>
+      <li><a href="#education">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/></svg>
+        <span data-i18n="nav-education">Education</span>
+      </a></li>
+      <li><a href="#publications">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="16" cy="8" r="3"/><line x1="13.5" y1="10.5" x2="3" y2="21"/><line x1="10" y1="13" x2="2" y2="18"/><line x1="14" y1="9" x2="5" y2="20"/></svg>
+        <span data-i18n="nav-papers">Papers</span>
+      </a></li>
+      <li><a href="#conferences">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 8l4-2 10 5-2 4L4 12 2 8z"/><line x1="16" y1="11" x2="22" y2="8"/><line x1="10" y1="15" x2="10" y2="21"/><line x1="8" y1="21" x2="12" y2="21"/></svg>
+        <span data-i18n="nav-talks">Talks</span>
+      </a></li>
+      <li><a href="#code">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span data-i18n="nav-code">Code</span>
+      </a></li>
+      <li><a href="#hobbies">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <span data-i18n="nav-life">Life</span>
+      </a></li>
+    </ul>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">
+      <span class="lang-dot"></span>
+      <span id="langLabel">ES</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<div class="hero" id="top">
+  <div class="hero-eyebrow" data-i18n="hero-eyebrow">Astrophysicist · Galaxy Evolution</div>
+  <h1 class="hero-name">Paulo<br><em>Vásquez</em><br>Bustos</h1>
+  <p class="hero-title" data-i18n="hero-title">PhD Candidate in Physics & Mathematics · Universidad de Granada</p>
+  <div class="hero-chips">
+    <span class="chip" data-i18n="chip1">🌌 Galaxy Groups & Clusters</span>
+    <span class="chip" data-i18n="chip2">⭐ Star Formation History</span>
+    <span class="chip" data-i18n="chip3">🔭 AGN Activity</span>
+    <span class="chip" data-i18n="chip4">🤖 ML in Astronomy</span>
+    <span class="chip" data-i18n="chip5">🇨🇱 Chile · 🇪🇸 Spain · 🇫🇷 France</span>
+  </div>
+  <p class="hero-desc" data-i18n="hero-desc">I study how galaxies form, interact, and evolve in their cosmic environments — from isolated triplets to large-scale structure filaments. Currently on a research stay at the Observatoire de Paris.</p>
+  <div style="margin-bottom:1.5rem">
+    <span class="current-badge" data-i18n="hero-badge">Currently at Observatoire de Paris, France</span>
+  </div>
+  <div class="hero-links">
+    <a href="mailto:paulovb@ugr.es" class="btn btn-primary" data-i18n="hero-btn1">✉ Contact me</a>
+    <a href="#publications" class="btn btn-ghost" data-i18n="hero-btn2">View Publications →</a>
+  </div>
+  <div class="scroll-hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 10l5 5 5-5"/></svg>
+    <span data-i18n="scroll">Scroll</span>
+  </div>
+</div>
+
+<!-- divider -->
+<div class="astro-div"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg></div>
+
+<!-- ══ ABOUT ══ -->
+<div class="s-wrap" id="about">
+  <div class="reveal">
+    <div class="s-label" data-i18n="about-label">01 — About</div>
+    <h2><span data-i18n="about-h2">Mapping the </span><em data-i18n="about-h2-em">cosmic web</em></h2>
+    <div class="s-rule"></div>
+  </div>
+  <div class="about-grid">
+    <div class="reveal">
+      <p style="color:rgba(238,242,255,0.75);line-height:1.9;font-size:0.95rem;margin-bottom:1.2rem" data-i18n="about-p1">I am a Chilean astrophysicist specialising in <strong style="color:var(--gold2);font-weight:400">galaxy formation and evolution</strong> within group and cluster environments. My work combines multiwavelength observations with machine learning techniques to understand how galaxy mergers and filamentary structure shape the universe we see today.</p>
+      <p style="color:rgba(238,242,255,0.65);line-height:1.9;font-size:0.9rem;margin-bottom:1.5rem" data-i18n="about-p2">During my research stay at the <strong style="color:var(--white);font-weight:400">Observatoire de Paris</strong> I am extending my analysis of isolated galaxy triplets to understand their merger timescales and environmental imprinting on star formation histories.</p>
+      <div class="ri-list">
+        <div class="ri-item"><span class="ri-icon">🌌</span><span data-i18n="ri1">Galaxy groups, clusters and large-scale structure</span></div>
+        <div class="ri-item"><span class="ri-icon">🔄</span><span data-i18n="ri2">Galaxy mergers and interaction dynamics</span></div>
+        <div class="ri-item"><span class="ri-icon">💫</span><span data-i18n="ri3">Star formation histories and AGN feedback</span></div>
+        <div class="ri-item"><span class="ri-icon">🤖</span><span data-i18n="ri4">Machine learning applied to astronomical catalogues</span></div>
+        <div class="ri-item"><span class="ri-icon">📡</span><span data-i18n="ri5">Multi-wavelength and IFU spectroscopy (MaNGA, CAVITY)</span></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="contact-card">
+        <div class="contact-card-title" data-i18n="contact-title">Get in touch</div>
+        <a href="mailto:paulovb@ugr.es" class="contact-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+          paulovb@ugr.es
+        </a>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <span data-i18n="contact-loc1">Universidad de Granada, Spain</span>
+        </div>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <span data-i18n="contact-loc2">Observatoire de Paris, France (2025–2026)</span>
+        </div>
+        <a href="https://arxiv.org/search/?query=vasquez+bustos&searchtype=author" target="_blank" class="contact-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span data-i18n="contact-ads">arXiv — P. Vásquez Bustos</span>
+        </a>
+        <div class="profile-chips">
+          <span class="pchip">NASA ADS</span>
+          <span class="pchip">arXiv</span>
+          <span class="pchip">ORCID</span>
+          <span class="pchip">ResearchGate</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="astro-div"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div>
+
+<!-- ══ EDUCATION ══ -->
+<div class="s-wrap" id="education">
+  <div class="reveal">
+    <div class="s-label" data-i18n="edu-label">02 — Education</div>
+    <h2><span data-i18n="edu-h2">Academic </span><em data-i18n="edu-h2-em">journey</em></h2>
+    <div class="s-rule"></div>
+  </div>
+  <div class="timeline reveal">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date" data-i18n="edu-date1">2024 — present</div>
+      <div class="tl-degree" data-i18n="edu-deg1">PhD in Physics & Mathematics (FisyMat)</div>
+      <div class="tl-place" data-i18n="edu-place1">Universidad de Granada · Granada, Spain</div>
+      <div class="tl-thesis" data-i18n="edu-thesis1">Specialisation in Astrophysics · Research stay at Observatoire de Paris (2025–2026)</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2021 — 2023</div>
+      <div class="tl-degree" data-i18n="edu-deg2">MSc in Physics</div>
+      <div class="tl-place" data-i18n="edu-place2">Pontificia Universidad Católica de Valparaíso · Chile</div>
+      <div class="tl-thesis" data-i18n="edu-thesis2">Thesis: "Understanding merger processes in isolated triplet galaxies"</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2016 — 2020</div>
+      <div class="tl-degree" data-i18n="edu-deg3">BSc in Physics, mention in Astronomy</div>
+      <div class="tl-place" data-i18n="edu-place3">Pontificia Universidad Católica de Valparaíso · Chile</div>
+      <div class="tl-thesis" data-i18n="edu-thesis3">Thesis: "Understanding the role of morphology and environment in the dynamical evolution of isolated galaxy triplets"</div>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <div class="subsection-title" data-i18n="teaching-title">Teaching experience</div>
+    <div class="grants-list">
+      <div class="grant-item"><div class="grant-year">2024</div><div><div class="grant-name" data-i18n="teach1-name">Master Thesis Co-Advisor</div><div class="grant-org" data-i18n="teach1-org">Universidad de Granada, Spain — Student: Ángel Encinas</div></div></div>
+      <div class="grant-item"><div class="grant-year">2023</div><div><div class="grant-name" data-i18n="teach2-name">Lecturer — Mechanics for Engineers (FIS1002-11)</div><div class="grant-org" data-i18n="teach2-org">PUCV, Quilpué, Chile</div></div></div>
+      <div class="grant-item"><div class="grant-year">2019–23</div><div><div class="grant-name" data-i18n="teach3-name">Teaching Assistant (multiple courses)</div><div class="grant-org" data-i18n="teach3-org">Calculus 1–4 · Linear Algebra · Differential Equations · General Mechanics · Wave Mechanics · Biophysics · PUCV</div></div></div>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <div class="subsection-title" data-i18n="grants-title">Grants & Fellowships</div>
+    <div class="grants-list">
+      <div class="grant-item"><div class="grant-year">2024</div><div><div class="grant-name" data-i18n="grant1-name">EMERGIA Technical Research Grant</div></div></div>
+      <div class="grant-item"><div class="grant-year">2022</div><div><div class="grant-name" data-i18n="grant2-name">Adelina Gutiérrez Scholarship</div><div class="grant-org" data-i18n="grant2-org">SOCHIAS — Chilean Astronomical Society</div></div></div>
+      <div class="grant-item"><div class="grant-year">2022</div><div><div class="grant-name" data-i18n="grant3-name">Maintenance Scholarship — Master</div><div class="grant-org">PUCV</div></div></div>
+      <div class="grant-item"><div class="grant-year">2020</div><div><div class="grant-name" data-i18n="grant4-name">Programa Semilla — Technical Assistant</div><div class="grant-org">DI-PUCV</div></div></div>
+      <div class="grant-item"><div class="grant-year">2020</div><div><div class="grant-name" data-i18n="grant5-name">CASSACA Research Project</div><div class="grant-org" data-i18n="grant5-org">Technical Assistant — CAS</div></div></div>
+      <div class="grant-item"><div class="grant-year">2020</div><div><div class="grant-name" data-i18n="grant6-name">PASSAGES Research Project</div><div class="grant-org" data-i18n="grant6-org">Technical Assistant</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="astro-div"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></div>
+
+<!-- ══ PUBLICATIONS ══ -->
+<div class="s-wrap" id="publications">
+  <div class="reveal">
+    <div class="pub-header">
+      <div>
+        <div class="s-label" data-i18n="pub-label">03 — Research output</div>
+        <h2><span data-i18n="pub-h2">Publication </span><em data-i18n="pub-h2-em">list</em></h2>
+      </div>
+      <a href="https://arxiv.org/search/?query=vasquez+bustos&searchtype=author" target="_blank" class="btn btn-ghost" style="font-size:0.76rem" data-i18n="pub-all">All on arXiv →</a>
+    </div>
+    <div class="s-rule"></div>
+  </div>
+  <div class="pub-list reveal">
+    <a href="https://arxiv.org/abs/2502.10078" target="_blank" class="pub-card">
+      <div class="pub-num">03</div>
+      <div>
+        <div class="pub-title" data-i18n="pub3-title">A MaNGA view of isolated galaxy mergers in the star-forming Main Sequence</div>
+        <div class="pub-authors" data-i18n="pub3-auth">P. Vásquez Bustos et al.</div>
+        <div class="pub-journal">arXiv:2502.10078 · 2025</div>
+      </div>
+      <span class="pub-badge">2025</span>
+    </a>
+    <a href="https://doi.org/10.1051/0004-6361/202245297" target="_blank" class="pub-card">
+      <div class="pub-num">02</div>
+      <div>
+        <div class="pub-title" data-i18n="pub2-title">Understanding the role of morphology and environment in the dynamical evolution of isolated galaxy triplets</div>
+        <div class="pub-authors" data-i18n="pub2-auth">P. Vásquez Bustos et al.</div>
+        <div class="pub-journal">A&amp;A 670, A63 · 2023</div>
+      </div>
+      <span class="pub-badge">A&amp;A</span>
+    </a>
+    <a href="https://doi.org/10.1051/0004-6361/202244492" target="_blank" class="pub-card">
+      <div class="pub-num">01</div>
+      <div>
+        <div class="pub-title" data-i18n="pub1-title">SIT 45: An interacting, compact, and star-forming isolated galaxy triplet</div>
+        <div class="pub-authors" data-i18n="pub1-auth">D. Grajales-Medina et al.</div>
+        <div class="pub-journal">A&amp;A 669, A23 · 2023</div>
+      </div>
+      <span class="pub-badge">A&amp;A</span>
+    </a>
+    <div class="pub-card" style="cursor:default">
+      <div class="pub-num">Co</div>
+      <div>
+        <div class="pub-title" data-i18n="pub4-title">Galaxy mass-size segregation in the cosmic web from the CAVITY parent sample</div>
+        <div class="pub-authors" data-i18n="pub4-auth">I. Perez et al. (co-author)</div>
+        <div class="pub-journal">arXiv:2501.07345 · 2025</div>
+      </div>
+      <span class="pub-badge">2025</span>
+    </div>
+    <div class="pub-card" style="cursor:default">
+      <div class="pub-num">Co</div>
+      <div>
+        <div class="pub-title" data-i18n="pub5-title">The role of supercluster filaments in shaping galaxy clusters</div>
+        <div class="pub-authors" data-i18n="pub5-auth">Raúl Baier-Soto et al. (co-author)</div>
+        <div class="pub-journal">arXiv:2510.23311 · 2025</div>
+      </div>
+      <span class="pub-badge">2025</span>
+    </div>
+  </div>
+</div>
+
+<div class="astro-div"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 8l4-2 10 5-2 4L4 12 2 8z"/><line x1="16" y1="11" x2="22" y2="8"/><line x1="10" y1="15" x2="10" y2="21"/><line x1="8" y1="21" x2="12" y2="21"/></svg></div>
+
+<!-- ══ CONFERENCES ══ -->
+<div class="s-wrap" id="conferences">
+  <div class="reveal">
+    <div class="s-label" data-i18n="conf-label">04 — Dissemination</div>
+    <h2><span data-i18n="conf-h2">Talks & </span><em data-i18n="conf-h2-em">conferences</em></h2>
+    <div class="s-rule"></div>
+  </div>
+  <div class="conf-year-group reveal"><div class="conf-year-label">2026</div><div class="conf-grid"><div class="conf-item"><div class="conf-name" data-i18n="c2026-1">CHANCES Meeting</div><div class="conf-meta"><span>Valparaíso, Chile</span></div></div></div></div>
+  <div class="conf-year-group reveal"><div class="conf-year-label">2025</div><div class="conf-grid">
+    <div class="conf-item"><div class="conf-name" data-i18n="c2025-1">European Astronomical Society Annual Meeting</div><div class="conf-meta"><span>Cork, Ireland</span><span class="conf-type" data-i18n="talk-badge">Talk</span></div></div>
+    <div class="conf-item"><div class="conf-name" data-i18n="c2025-2">Galaxy Evolution School</div><div class="conf-meta"><span>Granada, Spain</span></div></div>
+    <div class="conf-item"><div class="conf-name" data-i18n="c2025-3">Writing and Talking in Science School</div><div class="conf-meta"><span>Granada, Spain</span></div></div>
+    <div class="conf-item"><div class="conf-name" data-i18n="c2025-4">ERIS Radio Astronomy School</div><div class="conf-meta"><span>Granada, Spain</span></div></div>
+  </div></div>
+  <div class="conf-year-group reveal"><div class="conf-year-label">2024</div><div class="conf-grid"><div class="conf-item"><div class="conf-name">IV CAVITY Meeting</div><div class="conf-meta"><span>Granada, Spain</span></div></div></div></div>
+  <div class="conf-year-group reveal"><div class="conf-year-label">2023</div><div class="conf-grid">
+    <div class="conf-item"><div class="conf-name">XVIII SOCHIAS Annual Meeting</div><div class="conf-meta"><span>Temuco, Chile</span><span class="conf-type" data-i18n="talk-badge2">Talk</span></div></div>
+    <div class="conf-item"><div class="conf-name" data-i18n="c2023-2">Visiones PUCV</div><div class="conf-meta"><span>Valparaíso, Chile</span><span class="conf-type" data-i18n="talk-badge3">Talk</span></div></div>
+  </div></div>
+  <div class="conf-year-group reveal"><div class="conf-year-label">2022</div><div class="conf-grid">
+    <div class="conf-item"><div class="conf-name">European Astronomical Society Annual Meeting</div><div class="conf-meta"><span>Valencia, Spain</span><span class="conf-type poster" data-i18n="poster-badge">Poster</span></div></div>
+    <div class="conf-item"><div class="conf-name">2nd Annual CAVITY Meeting</div><div class="conf-meta"><span>Granada, Spain</span></div></div>
+    <div class="conf-item"><div class="conf-name">XVII SOCHIAS Annual Meeting</div><div class="conf-meta"><span data-i18n="virtual">Virtual</span><span class="conf-type poster" data-i18n="poster-badge2">Poster</span></div></div>
+  </div></div>
+  <div class="conf-year-group reveal"><div class="conf-year-label">2020 — 2021</div><div class="conf-grid">
+    <div class="conf-item"><div class="conf-name">SCMA VII — Statistical Challenges in Modern Astronomy</div><div class="conf-meta"><span data-i18n="virtual2">Virtual</span><span class="conf-type poster" data-i18n="poster-badge3">Poster</span></div></div>
+    <div class="conf-item"><div class="conf-name">SDSS 2021 Collaboration</div><div class="conf-meta"><span data-i18n="virtual3">Virtual</span><span class="conf-type poster" data-i18n="poster-badge4">Poster</span></div></div>
+    <div class="conf-item"><div class="conf-name">14th S-PLUS Collaboration Meeting</div><div class="conf-meta"><span data-i18n="virtual4">Virtual</span><span class="conf-type poster" data-i18n="poster-badge5">Poster</span></div></div>
+    <div class="conf-item"><div class="conf-name">XVI SOCHIAS Annual Meeting</div><div class="conf-meta"><span data-i18n="virtual5">Virtual</span><span class="conf-type poster" data-i18n="poster-badge6">Poster</span></div></div>
+    <div class="conf-item"><div class="conf-name">Month of MaNGA</div><div class="conf-meta"><span data-i18n="virtual6">Virtual</span></div></div>
+    <div class="conf-item"><div class="conf-name" data-i18n="c2020-6">Investigando en Física</div><div class="conf-meta"><span>Valparaíso, Chile</span><span class="conf-type" data-i18n="talk-badge4">Talk</span></div></div>
+  </div></div>
+
+  <div class="reveal">
+    <div class="subsection-title" data-i18n="schools-title">Schools & Workshops</div>
+    <div class="schools-list">
+      <div class="school-item"><div class="school-year">2025</div><div><div class="school-name" data-i18n="sc1">IAA-CSIC II Severo Ochoa Advanced School on Galaxy Evolution</div><div class="school-loc">Granada, Spain</div></div></div>
+      <div class="school-item"><div class="school-year">2025</div><div><div class="school-name" data-i18n="sc2">ERIS2024: Tenth European Radio Interferometry School</div><div class="school-loc">Granada, Spain</div></div></div>
+      <div class="school-item"><div class="school-year">2023</div><div><div class="school-name" data-i18n="sc3">School for Modeling and Simulation of Gravitational Waves</div><div class="school-loc" data-i18n="sc3-loc">Universidad de Chile, Santiago</div></div></div>
+      <div class="school-item"><div class="school-year">2023</div><div><div class="school-name">INSANE Workshop</div><div class="school-loc">Santiago, Chile</div></div></div>
+      <div class="school-item"><div class="school-year">2023</div><div><div class="school-name" data-i18n="sc5">Geometric, Algebraic & Topological Methods in QFT</div><div class="school-loc" data-i18n="sc5-loc">Villa de Leyva, Colombia</div></div></div>
+      <div class="school-item"><div class="school-year">2022</div><div><div class="school-name" data-i18n="sc6">Science Commit Workshop</div></div></div>
+      <div class="school-item"><div class="school-year">2020</div><div><div class="school-name" data-i18n="sc7">The ALeRCE Broker Workshop</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="astro-div"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+
+<!-- ══ CODE ══ -->
+<div class="s-wrap" id="code">
+  <div class="reveal">
+    <div class="s-label" data-i18n="code-label">05 — Technical</div>
+    <h2><span data-i18n="code-h2">Code & </span><em data-i18n="code-h2-em">tools</em></h2>
+    <div class="s-rule"></div>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-card"><div class="skill-card-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span data-i18n="sk-prog">Programming</span></div><div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">Matlab</span><span class="skill-tag">LaTeX</span><span class="skill-tag">SQL</span><span class="skill-tag">Bash</span></div></div>
+    <div class="skill-card"><div class="skill-card-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg><span data-i18n="sk-astro">Astronomy Tools</span></div><div class="skill-tags"><span class="skill-tag">TOPCAT</span><span class="skill-tag">Aladin</span><span class="skill-tag">Marvin</span><span class="skill-tag">CASA</span><span class="skill-tag">CARTA</span><span class="skill-tag">VO-Tools</span></div></div>
+    <div class="skill-card"><div class="skill-card-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg><span data-i18n="sk-db">Databases</span></div><div class="skill-tags"><span class="skill-tag">CasJobs</span><span class="skill-tag">MySQL</span><span class="skill-tag">SQLite</span><span class="skill-tag">SDSS</span><span class="skill-tag">MaNGA</span></div></div>
+    <div class="skill-card"><div class="skill-card-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg><span data-i18n="sk-sys">Systems & OS</span></div><div class="skill-tags"><span class="skill-tag">Linux</span><span class="skill-tag">Windows</span><span class="skill-tag">Git</span><span class="skill-tag">HPC</span></div></div>
+    <div class="skill-card"><div class="skill-card-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg><span data-i18n="sk-py">Python Libraries</span></div><div class="skill-tags"><span class="skill-tag">Astropy</span><span class="skill-tag">NumPy</span><span class="skill-tag">Pandas</span><span class="skill-tag">Matplotlib</span><span class="skill-tag">Scikit-learn</span><span class="skill-tag">SciPy</span></div></div>
+    <div class="skill-card"><div class="skill-card-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span data-i18n="sk-obs">Observations</span></div><div class="skill-tags"><span class="skill-tag" data-i18n="sk-ifu">IFU Spectroscopy</span><span class="skill-tag" data-i18n="sk-radio">Radio Astronomy</span><span class="skill-tag" data-i18n="sk-opt">Optical</span><span class="skill-tag">Calar Alto</span></div></div>
+  </div>
+
+  <div class="reveal" style="margin-top:3.5rem">
+    <div class="subsection-title" data-i18n="outreach-title">Public Outreach</div>
+    <div class="outreach-grid">
+      <div class="outreach-card"><span class="outreach-icon">🔭</span><div class="outreach-title" data-i18n="out1-title">Solar & Lunar Observations</div><div class="outreach-desc" data-i18n="out1-desc">Public telescope sessions at UGR — bringing the sky closer to everyone.</div></div>
+      <div class="outreach-card"><span class="outreach-icon">🎙</span><div class="outreach-title" data-i18n="out2-title">Public Talks</div><div class="outreach-desc" data-i18n="out2-desc">Veladas de difusión, Sesiones magistrales and CECFA public science events.</div></div>
+      <div class="outreach-card"><span class="outreach-icon">🏅</span><div class="outreach-title" data-i18n="out3-title">National Astronomy Olympiad</div><div class="outreach-desc" data-i18n="out3-desc">Monitor at ONAA (Olimpiadas Nacionales de Astronomía y Astronáutica) 2021.</div></div>
+      <div class="outreach-card"><span class="outreach-icon">📡</span><div class="outreach-title" data-i18n="out4-title">OMA Technical Operator</div><div class="outreach-desc" data-i18n="out4-desc">Observatorio Mancomunado de Astrofísica — AstrofisicaMAS-PUCV (2021).</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="astro-div"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></div>
+
+<!-- ══ HOBBIES ══ -->
+<div class="s-wrap" id="hobbies">
+  <div class="reveal">
+    <div class="s-label" data-i18n="hobby-label">06 — Beyond the telescope</div>
+    <h2><span data-i18n="hobby-h2">Life </span><em data-i18n="hobby-h2-em">& passions</em></h2>
+    <div class="s-rule"></div>
+    <p style="color:var(--muted);max-width:500px;margin-bottom:3rem;font-size:0.95rem" data-i18n="hobby-intro">Science is only part of who I am. When I step away from the data, you'll find me in other creative and adventurous pursuits.</p>
+  </div>
+  <div class="hobbies-grid reveal">
+    <div class="hobby-card" style="--gc:rgba(255,210,100,0.06)"><span class="hobby-icon">🎹</span><div class="hobby-name" data-i18n="h1-name">Piano</div><div class="hobby-desc" data-i18n="h1-desc">Music and physics share the same language — patterns, harmony, resonance. The piano is my way of thinking in sound.</div></div>
+    <div class="hobby-card" style="--gc:rgba(100,200,180,0.06)"><span class="hobby-icon">🎨</span><div class="hobby-name" data-i18n="h2-name">Painting</div><div class="hobby-desc" data-i18n="h2-desc">Capturing light and color on canvas. Often inspired by the nebulae and galaxies that fill my working hours.</div></div>
+    <div class="hobby-card" style="--gc:rgba(200,100,80,0.06)"><span class="hobby-icon">🏍</span><div class="hobby-name" data-i18n="h3-name">Motorcycling</div><div class="hobby-desc" data-i18n="h3-desc">There's a certain freedom in moving through landscape at speed — the road teaches you presence and attention.</div></div>
+    <div class="hobby-card" style="--gc:rgba(180,140,80,0.06)"><span class="hobby-icon">🪵</span><div class="hobby-name" data-i18n="h4-name">Carpentry</div><div class="hobby-desc" data-i18n="h4-desc">Building with hands and wood. The satisfaction of creating something real and tangible from raw material.</div></div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer class="reveal">
+  <div class="footer-logo">Paulo <span>Vásquez Bustos</span></div>
+  <p data-i18n="footer-copy">© 2026 · Astrophysicist · UGR · paulovb@ugr.es</p>
+  <ul class="footer-links">
+    <li><a href="mailto:paulovb@ugr.es" data-i18n="footer-email">Email</a></li>
+    <li><a href="https://arxiv.org" target="_blank">arXiv</a></li>
+    <li><a href="#top" data-i18n="footer-top">↑ Top</a></li>
+  </ul>
+</footer>
+
+<script>
+// ── CURSOR ──
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function animR(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animR)})();
+document.querySelectorAll('a,button,.pub-card,.hobby-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.transform='translate(-50%,-50%) scale(1.8)';ring.style.opacity='0.3'});
+  el.addEventListener('mouseleave',()=>{ring.style.transform='translate(-50%,-50%) scale(1)';ring.style.opacity='0.5'});
+});
+
+// ── STARFIELD ──
+const sf=document.getElementById('starfield'),ctx=sf.getContext('2d');
+let stars=[];
+function resize(){sf.width=window.innerWidth;sf.height=window.innerHeight;stars=[];for(let i=0;i<280;i++)stars.push({x:Math.random()*sf.width,y:Math.random()*sf.height,r:Math.random()*1.4+0.2,a:Math.random(),speed:Math.random()*0.008+0.002,tw:Math.random()*Math.PI*2})}
+resize();window.addEventListener('resize',resize);
+let t=0;(function draw(){ctx.clearRect(0,0,sf.width,sf.height);t+=0.01;
+stars.forEach(s=>{const a=0.3+0.5*Math.abs(Math.sin(t*s.speed*10+s.tw));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(220,230,255,${a*s.a})`;ctx.fill()});
+const sm=[{x:sf.width*.15,y:sf.height*.2,w:120,h:40,a:.035},{x:sf.width*.78,y:sf.height*.65,w:90,h:30,a:.025},{x:sf.width*.5,y:sf.height*.85,w:70,h:20,a:.02}];
+sm.forEach(s=>{const g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.w);g.addColorStop(0,`rgba(160,140,255,${s.a})`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.save();ctx.scale(1,s.h/s.w);ctx.beginPath();ctx.arc(s.x,s.y*s.w/s.h,s.w,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.restore()});
+requestAnimationFrame(draw)})();
+
+// ── SCROLL REVEAL ──
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*60);obs.unobserve(e.target)}})},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+
+// ── ACTIVE NAV ──
+const sections=document.querySelectorAll('[id]');
+const navLinks=document.querySelectorAll('.nav-items a');
+window.addEventListener('scroll',()=>{let cur='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-180)cur=s.id});navLinks.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+cur?'var(--gold)':''})},{passive:true});
+
+// ══════════════════════════════════════════════════════════
+// ── BILINGUAL ENGINE ──────────────────────────────────────
+// ══════════════════════════════════════════════════════════
+const T = {
+  // NAV
+  'nav-about':    {en:'About',          es:'Acerca de'},
+  'nav-education':{en:'Education',      es:'Educación'},
+  'nav-papers':   {en:'Papers',         es:'Artículos'},
+  'nav-talks':    {en:'Talks',          es:'Charlas'},
+  'nav-code':     {en:'Code',           es:'Código'},
+  'nav-life':     {en:'Life',           es:'Vida'},
+  // HERO
+  'hero-eyebrow': {en:'Astrophysicist · Galaxy Evolution', es:'Astrofísico · Evolución Galáctica'},
+  'hero-title':   {en:'PhD Candidate in Physics & Mathematics · Universidad de Granada', es:'Candidato a Doctor en Física y Matemáticas · Universidad de Granada'},
+  'chip1':        {en:'🌌 Galaxy Groups & Clusters',    es:'🌌 Grupos y Cúmulos de Galaxias'},
+  'chip2':        {en:'⭐ Star Formation History',       es:'⭐ Historia de Formación Estelar'},
+  'chip3':        {en:'🔭 AGN Activity',                es:'🔭 Actividad de AGN'},
+  'chip4':        {en:'🤖 ML in Astronomy',             es:'🤖 ML en Astronomía'},
+  'chip5':        {en:'🇨🇱 Chile · 🇪🇸 Spain · 🇫🇷 France', es:'🇨🇱 Chile · 🇪🇸 España · 🇫🇷 Francia'},
+  'hero-desc':    {en:"I study how galaxies form, interact, and evolve in their cosmic environments — from isolated triplets to large-scale structure filaments. Currently on a research stay at the Observatoire de Paris.", es:'Estudio cómo las galaxias se forman, interactúan y evolucionan en sus entornos cósmicos — desde tripletes aislados hasta filamentos de gran escala. Actualmente en estancia de investigación en el Observatoire de Paris.'},
+  'hero-badge':   {en:'Currently at Observatoire de Paris, France', es:'Actualmente en el Observatoire de Paris, Francia'},
+  'hero-btn1':    {en:'✉ Contact me',           es:'✉ Contáctame'},
+  'hero-btn2':    {en:'View Publications →',    es:'Ver Publicaciones →'},
+  'scroll':       {en:'Scroll',                 es:'Desplaza'},
+  // ABOUT
+  'about-label':  {en:'01 — About',            es:'01 — Acerca de'},
+  'about-h2':     {en:'Mapping the ',           es:'Mapeando la '},
+  'about-h2-em':  {en:'cosmic web',             es:'red cósmica'},
+  'about-p1':     {en:'I am a Chilean astrophysicist specialising in <strong style="color:var(--gold2);font-weight:400">galaxy formation and evolution</strong> within group and cluster environments. My work combines multiwavelength observations with machine learning techniques to understand how galaxy mergers and filamentary structure shape the universe we see today.', es:'Soy un astrofísico chileno especializado en <strong style="color:var(--gold2);font-weight:400">formación y evolución de galaxias</strong> en entornos de grupos y cúmulos. Mi trabajo combina observaciones multifrecuencia con aprendizaje automático para entender cómo las fusiones galácticas dan forma al universo actual.'},
+  'about-p2':     {en:'During my research stay at the <strong style="color:var(--white);font-weight:400">Observatoire de Paris</strong> I am extending my analysis of isolated galaxy triplets to understand their merger timescales and environmental imprinting on star formation histories.', es:'Durante mi estancia en el <strong style="color:var(--white);font-weight:400">Observatoire de Paris</strong> extiendo mi análisis de tripletes galácticos aislados para comprender sus escalas de fusión y la huella ambiental en las historias de formación estelar.'},
+  'ri1':          {en:'Galaxy groups, clusters and large-scale structure', es:'Grupos, cúmulos y estructura a gran escala'},
+  'ri2':          {en:'Galaxy mergers and interaction dynamics',           es:'Fusiones galácticas y dinámica de interacción'},
+  'ri3':          {en:'Star formation histories and AGN feedback',         es:'Historias de formación estelar y retroalimentación AGN'},
+  'ri4':          {en:'Machine learning applied to astronomical catalogues',es:'Aprendizaje automático en catálogos astronómicos'},
+  'ri5':          {en:'Multi-wavelength and IFU spectroscopy (MaNGA, CAVITY)', es:'Espectroscopía multifrecuencia e IFU (MaNGA, CAVITY)'},
+  'contact-title':{en:'Get in touch',     es:'Contáctame'},
+  'contact-loc1': {en:'Universidad de Granada, Spain',              es:'Universidad de Granada, España'},
+  'contact-loc2': {en:'Observatoire de Paris, France (2025–2026)',  es:'Observatoire de Paris, Francia (2025–2026)'},
+  'contact-ads':  {en:'arXiv — P. Vásquez Bustos',                 es:'arXiv — P. Vásquez Bustos'},
+  // EDUCATION
+  'edu-label':    {en:'02 — Education',   es:'02 — Educación'},
+  'edu-h2':       {en:'Academic ',         es:'Trayectoria '},
+  'edu-h2-em':    {en:'journey',           es:'académica'},
+  'edu-date1':    {en:'2024 — present',    es:'2024 — presente'},
+  'edu-deg1':     {en:'PhD in Physics & Mathematics (FisyMat)', es:'Doctorado en Física y Matemáticas (FisyMat)'},
+  'edu-place1':   {en:'Universidad de Granada · Granada, Spain', es:'Universidad de Granada · Granada, España'},
+  'edu-thesis1':  {en:'Specialisation in Astrophysics · Research stay at Observatoire de Paris (2025–2026)', es:'Especialización en Astrofísica · Estancia en Observatoire de Paris (2025–2026)'},
+  'edu-deg2':     {en:'MSc in Physics',    es:'Magíster en Física'},
+  'edu-place2':   {en:'Pontificia Universidad Católica de Valparaíso · Chile', es:'Pontificia Universidad Católica de Valparaíso · Chile'},
+  'edu-thesis2':  {en:'Thesis: "Understanding merger processes in isolated triplet galaxies"', es:'Tesis: "Entendiendo los procesos de fusión en galaxias tripletes aisladas"'},
+  'edu-deg3':     {en:'BSc in Physics, mention in Astronomy', es:'Licenciatura en Física con mención en Astronomía'},
+  'edu-place3':   {en:'Pontificia Universidad Católica de Valparaíso · Chile', es:'Pontificia Universidad Católica de Valparaíso · Chile'},
+  'edu-thesis3':  {en:'Thesis: "Understanding the role of morphology and environment in the dynamical evolution of isolated galaxy triplets"', es:'Tesis: "El rol de la morfología y el entorno en la evolución dinámica de galaxias tripletes aisladas"'},
+  'teaching-title':{en:'Teaching experience', es:'Experiencia docente'},
+  'teach1-name':  {en:'Master Thesis Co-Advisor', es:'Co-director de Tesis de Magíster'},
+  'teach1-org':   {en:'Universidad de Granada, Spain — Student: Ángel Encinas', es:'Universidad de Granada, España — Estudiante: Ángel Encinas'},
+  'teach2-name':  {en:'Lecturer — Mechanics for Engineers (FIS1002-11)', es:'Profesor — Mecánica para Ingenieros (FIS1002-11)'},
+  'teach2-org':   {en:'PUCV, Quilpué, Chile',  es:'PUCV, Quilpué, Chile'},
+  'teach3-name':  {en:'Teaching Assistant (multiple courses)', es:'Ayudante universitario (múltiples cursos)'},
+  'teach3-org':   {en:'Calculus 1–4 · Linear Algebra · Differential Equations · General Mechanics · Wave Mechanics · Biophysics · PUCV', es:'Cálculo 1–4 · Álgebra Lineal · Ecuaciones Diferenciales · Mecánica General · Física de Ondas · Biofísica · PUCV'},
+  'grants-title': {en:'Grants & Fellowships', es:'Becas y Financiamiento'},
+  'grant1-name':  {en:'EMERGIA Technical Research Grant', es:'Beca de Investigación Técnica EMERGIA'},
+  'grant2-name':  {en:'Adelina Gutiérrez Scholarship',   es:'Beca Adelina Gutiérrez'},
+  'grant2-org':   {en:'SOCHIAS — Chilean Astronomical Society', es:'SOCHIAS — Sociedad Chilena de Astronomía'},
+  'grant3-name':  {en:'Maintenance Scholarship — Master', es:'Beca de Manutención — Magíster'},
+  'grant4-name':  {en:'Programa Semilla — Technical Assistant', es:'Programa Semilla — Asistente Técnico'},
+  'grant5-name':  {en:'CASSACA Research Project', es:'Proyecto de Investigación CASSACA'},
+  'grant5-org':   {en:'Technical Assistant — CAS', es:'Asistente Técnico — CAS'},
+  'grant6-name':  {en:'PASSAGES Research Project', es:'Proyecto de Investigación PASSAGES'},
+  'grant6-org':   {en:'Technical Assistant',        es:'Asistente Técnico'},
+  // PUBS
+  'pub-label':    {en:'03 — Research output', es:'03 — Producción científica'},
+  'pub-h2':       {en:'Publication ',          es:'Lista de '},
+  'pub-h2-em':    {en:'list',                  es:'publicaciones'},
+  'pub-all':      {en:'All on arXiv →',        es:'Ver en arXiv →'},
+  'pub3-title':   {en:'A MaNGA view of isolated galaxy mergers in the star-forming Main Sequence', es:'Una visión MaNGA de fusiones galácticas aisladas en la Secuencia Principal de formación estelar'},
+  'pub3-auth':    {en:'P. Vásquez Bustos et al.', es:'P. Vásquez Bustos et al.'},
+  'pub2-title':   {en:'Understanding the role of morphology and environment in the dynamical evolution of isolated galaxy triplets', es:'El rol de la morfología y el entorno en la evolución dinámica de galaxias tripletes aisladas'},
+  'pub2-auth':    {en:'P. Vásquez Bustos et al.', es:'P. Vásquez Bustos et al.'},
+  'pub1-title':   {en:'SIT 45: An interacting, compact, and star-forming isolated galaxy triplet', es:'SIT 45: Un triplete galáctico aislado, compacto e interactuante con formación estelar'},
+  'pub1-auth':    {en:'D. Grajales-Medina et al.', es:'D. Grajales-Medina et al.'},
+  'pub4-title':   {en:'Galaxy mass-size segregation in the cosmic web from the CAVITY parent sample', es:'Segregación masa-tamaño de galaxias en la red cósmica desde la muestra CAVITY'},
+  'pub4-auth':    {en:'I. Perez et al. (co-author)', es:'I. Perez et al. (co-autor)'},
+  'pub5-title':   {en:'The role of supercluster filaments in shaping galaxy clusters', es:'El rol de los filamentos de supercúmulos en la conformación de cúmulos de galaxias'},
+  'pub5-auth':    {en:'Raúl Baier-Soto et al. (co-author)', es:'Raúl Baier-Soto et al. (co-autor)'},
+  // CONF
+  'conf-label':   {en:'04 — Dissemination', es:'04 — Difusión'},
+  'conf-h2':      {en:'Talks & ',            es:'Charlas y '},
+  'conf-h2-em':   {en:'conferences',          es:'conferencias'},
+  'c2026-1':      {en:'CHANCES Meeting',      es:'Reunión CHANCES'},
+  'c2025-1':      {en:'European Astronomical Society Annual Meeting', es:'Reunión Anual de la Sociedad Astronómica Europea'},
+  'c2025-2':      {en:'Galaxy Evolution School', es:'Escuela de Evolución Galáctica'},
+  'c2025-3':      {en:'Writing and Talking in Science School', es:'Escuela de Escritura y Comunicación Científica'},
+  'c2025-4':      {en:'ERIS Radio Astronomy School', es:'Escuela de Radioastronomía ERIS'},
+  'c2023-2':      {en:'Visiones PUCV',        es:'Visiones PUCV'},
+  'c2020-6':      {en:'Investigando en Física', es:'Investigando en Física'},
+  'talk-badge':   {en:'Talk',    es:'Charla'},
+  'talk-badge2':  {en:'Talk',    es:'Charla'},
+  'talk-badge3':  {en:'Talk',    es:'Charla'},
+  'talk-badge4':  {en:'Talk',    es:'Charla'},
+  'poster-badge': {en:'Poster',  es:'Póster'},
+  'poster-badge2':{en:'Poster',  es:'Póster'},
+  'poster-badge3':{en:'Poster',  es:'Póster'},
+  'poster-badge4':{en:'Poster',  es:'Póster'},
+  'poster-badge5':{en:'Poster',  es:'Póster'},
+  'poster-badge6':{en:'Poster',  es:'Póster'},
+  'virtual':      {en:'Virtual', es:'Virtual'},
+  'virtual2':     {en:'Virtual', es:'Virtual'},
+  'virtual3':     {en:'Virtual', es:'Virtual'},
+  'virtual4':     {en:'Virtual', es:'Virtual'},
+  'virtual5':     {en:'Virtual', es:'Virtual'},
+  'virtual6':     {en:'Virtual', es:'Virtual'},
+  'schools-title':{en:'Schools & Workshops', es:'Escuelas y Talleres'},
+  'sc1':          {en:'IAA-CSIC II Severo Ochoa Advanced School on Galaxy Evolution', es:'IAA-CSIC II Escuela Avanzada Severo Ochoa en Evolución Galáctica'},
+  'sc2':          {en:'ERIS2024: Tenth European Radio Interferometry School', es:'ERIS2024: Décima Escuela Europea de Radiointerferometría'},
+  'sc3':          {en:'School for Modeling and Simulation of Gravitational Waves', es:'Escuela para Modelación y Simulación de Ondas Gravitacionales'},
+  'sc3-loc':      {en:'Universidad de Chile, Santiago', es:'Universidad de Chile, Santiago'},
+  'sc5':          {en:'Geometric, Algebraic & Topological Methods in QFT', es:'Métodos Geométricos, Algebraicos y Topológicos en TCC'},
+  'sc5-loc':      {en:'Villa de Leyva, Colombia', es:'Villa de Leyva, Colombia'},
+  'sc6':          {en:'Science Commit Workshop',  es:'Taller Science Commit'},
+  'sc7':          {en:'The ALeRCE Broker Workshop', es:'Taller del Broker ALeRCE'},
+  // CODE
+  'code-label':   {en:'05 — Technical',     es:'05 — Técnico'},
+  'code-h2':      {en:'Code & ',            es:'Código y '},
+  'code-h2-em':   {en:'tools',              es:'herramientas'},
+  'sk-prog':      {en:'Programming',        es:'Programación'},
+  'sk-astro':     {en:'Astronomy Tools',    es:'Herramientas Astronómicas'},
+  'sk-db':        {en:'Databases',          es:'Bases de Datos'},
+  'sk-sys':       {en:'Systems & OS',       es:'Sistemas y SO'},
+  'sk-py':        {en:'Python Libraries',   es:'Librerías Python'},
+  'sk-obs':       {en:'Observations',       es:'Observaciones'},
+  'sk-ifu':       {en:'IFU Spectroscopy',   es:'Espectroscopía IFU'},
+  'sk-radio':     {en:'Radio Astronomy',    es:'Radioastronomía'},
+  'sk-opt':       {en:'Optical',            es:'Óptica'},
+  'outreach-title':{en:'Public Outreach',   es:'Divulgación Científica'},
+  'out1-title':   {en:'Solar & Lunar Observations', es:'Observaciones Solares y Lunares'},
+  'out1-desc':    {en:'Public telescope sessions at UGR — bringing the sky closer to everyone.', es:'Sesiones públicas con telescopio en la UGR — acercando el cielo a todos.'},
+  'out2-title':   {en:'Public Talks',       es:'Charlas Públicas'},
+  'out2-desc':    {en:'Veladas de difusión, Sesiones magistrales and CECFA public science events.', es:'Veladas de difusión, Sesiones magistrales y eventos de ciencia pública del CECFA.'},
+  'out3-title':   {en:'National Astronomy Olympiad', es:'Olimpiada Nacional de Astronomía'},
+  'out3-desc':    {en:'Monitor at ONAA (Olimpiadas Nacionales de Astronomía y Astronáutica) 2021.', es:'Monitor en la ONAA (Olimpiadas Nacionales de Astronomía y Astronáutica) 2021.'},
+  'out4-title':   {en:'OMA Technical Operator', es:'Operador Técnico OMA'},
+  'out4-desc':    {en:'Observatorio Mancomunado de Astrofísica — AstrofisicaMAS-PUCV (2021).', es:'Observatorio Mancomunado de Astrofísica — AstrofisicaMAS-PUCV (2021).'},
+  // HOBBIES
+  'hobby-label':  {en:'06 — Beyond the telescope', es:'06 — Más allá del telescopio'},
+  'hobby-h2':     {en:'Life ',                      es:'Vida '},
+  'hobby-h2-em':  {en:'& passions',                 es:'y pasiones'},
+  'hobby-intro':  {en:"Science is only part of who I am. When I step away from the data, you'll find me in other creative and adventurous pursuits.", es:'La ciencia es solo una parte de quien soy. Cuando me alejo de los datos, me encuentras en otros proyectos creativos y aventureros.'},
+  'h1-name':      {en:'Piano',        es:'Piano'},
+  'h1-desc':      {en:"Music and physics share the same language — patterns, harmony, resonance. The piano is my way of thinking in sound.", es:'La música y la física comparten el mismo lenguaje — patrones, armonía, resonancia. El piano es mi forma de pensar en sonido.'},
+  'h2-name':      {en:'Painting',     es:'Pintura'},
+  'h2-desc':      {en:'Capturing light and color on canvas. Often inspired by the nebulae and galaxies that fill my working hours.', es:'Capturando luz y color en el lienzo. A menudo inspirado en las nebulosas y galaxias que llenan mis horas de trabajo.'},
+  'h3-name':      {en:'Motorcycling', es:'Motocicleta'},
+  'h3-desc':      {en:"There's a certain freedom in moving through landscape at speed — the road teaches you presence and attention.", es:'Hay una cierta libertad en moverse por el paisaje a alta velocidad — la carretera te enseña presencia y atención.'},
+  'h4-name':      {en:'Carpentry',    es:'Carpintería'},
+  'h4-desc':      {en:'Building with hands and wood. The satisfaction of creating something real and tangible from raw material.', es:'Construir con manos y madera. La satisfacción de crear algo real y tangible desde la materia prima.'},
+  // FOOTER
+  'footer-copy':  {en:'© 2026 · Astrophysicist · UGR · paulovb@ugr.es', es:'© 2026 · Astrofísico · UGR · paulovb@ugr.es'},
+  'footer-email': {en:'Email',   es:'Correo'},
+  'footer-top':   {en:'↑ Top',   es:'↑ Inicio'},
+};
+
+let lang = 'en'; // start in English
+
+function applyLang(l) {
+  // Fade out
+  document.body.classList.add('lang-changing');
+  setTimeout(() => {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (T[key] && T[key][l] !== undefined) {
+        el.innerHTML = T[key][l];
+      }
+    });
+    document.documentElement.lang = l;
+    document.getElementById('langLabel').textContent = l === 'en' ? 'ES' : 'EN';
+    document.body.classList.remove('lang-changing');
+  }, 120);
+}
+
+function toggleLang() {
+  lang = lang === 'en' ? 'es' : 'en';
+  applyLang(lang);
+}
+</script>
+</body>
+</html>

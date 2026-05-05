@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Iniciar sesión · Auroraclass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* === inlined tokens.css === */
+/* Auroraclass — shared design tokens */
+:root {
+  /* Aurora palette */
+  --night-0: #05060f;
+  --night-1: #0a0c1f;
+  --night-2: #12152e;
+  --night-3: #1a1f3d;
+  --night-surface: #161a35;
+  --border: rgba(150, 180, 255, 0.10);
+  --border-strong: rgba(150, 180, 255, 0.22);
+
+  --aurora-teal:    #5eead4;
+  --aurora-green:   #4ade80;
+  --aurora-cyan:    #38bdf8;
+  --aurora-violet:  #a78bfa;
+  --aurora-magenta: #f472b6;
+  --aurora-rose:    #fb7185;
+  --aurora-gold:    #fcd34d;
+
+  --grad-aurora: linear-gradient(130deg, #5eead4 0%, #38bdf8 30%, #a78bfa 60%, #f472b6 100%);
+  --grad-aurora-soft: linear-gradient(130deg, rgba(94,234,212,.18), rgba(167,139,250,.14), rgba(244,114,182,.16));
+  --grad-dawn: linear-gradient(130deg, #fcd34d 0%, #fb7185 50%, #a78bfa 100%);
+
+  /* Ink */
+  --ink-0: #f5f7ff;
+  --ink-1: #e4e8fb;
+  --ink-2: #a3acd1;
+  --ink-3: #6b7299;
+  --ink-4: #40476b;
+
+  /* Type */
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-serif: 'Fraunces', Georgia, serif;
+
+  /* Motion */
+  --ease: cubic-bezier(.23, 1, .32, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+
+  /* Radii */
+  --r-sm: 8px;
+  --r: 14px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--night-0);
+  color: var(--ink-1);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; }
+::selection { background: rgba(167,139,250,.35); color: #fff; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--night-0); }
+::-webkit-scrollbar-thumb { background: var(--night-3); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--aurora-violet); }
+
+.gtext {
+  background: var(--grad-aurora);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.aurora-bg {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 10%, rgba(94,234,212,.08), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 80% 15%, rgba(167,139,250,.10), transparent 60%),
+    radial-gradient(ellipse 70% 40% at 50% 100%, rgba(244,114,182,.08), transparent 60%);
+}
+
+</style>
+<script>
+/* === inlined db-config.js — EDITAR CREDENCIALES === */
+// ═══════════════════════════════════════════════════════════════
+// EDITAR ESTAS DOS LÍNEAS con tus credenciales de Supabase
+// (Project Settings → API)
+// ═══════════════════════════════════════════════════════════════
+window.SUPABASE_URL = 'https://TU-PROYECTO.supabase.co';
+window.SUPABASE_ANON_KEY = 'eyJh...TU-ANON-KEY-AQUI';
+
+</script>
+<script>
+/* === inlined db.js === */
+// Auroraclass · Supabase client + auth helpers
+// Carga supabase-js desde CDN; expone `window.AC` con los helpers.
+(function(){
+  const script = document.createElement('script');
+  script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+  script.onload = init;
+  document.head.appendChild(script);
+
+  function init(){
+    if(!window.SUPABASE_URL || window.SUPABASE_URL.includes('TU-PROYECTO')){
+      console.error('[Auroraclass] Falta configurar assets/db-config.js');
+    }
+    const sb = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+
+    async function getSession(){
+      const { data:{ session } } = await sb.auth.getSession();
+      return session;
+    }
+
+    async function getProfile(){
+      const session = await getSession();
+      if(!session) return null;
+      const { data, error } = await sb.from('profiles').select('*').eq('id', session.user.id).single();
+      if(error){ console.error(error); return null; }
+      return data;
+    }
+
+    async function login(email, password){
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if(error) return { ok:false, error: error.message };
+      return { ok:true, user:data.user };
+    }
+
+    async function logout(){ await sb.auth.signOut(); }
+
+    // Redirige a login si no hay sesión, o a la página correcta según rol
+    async function requireAuth(role /* 'admin' | 'student' | undefined */){
+      const session = await getSession();
+      if(!session){ location.replace('login.html'); throw new Error('no session'); }
+      const profile = await getProfile();
+      if(!profile){ location.replace('login.html'); throw new Error('no profile'); }
+      if(role && profile.role !== role){
+        location.replace(profile.role === 'admin' ? 'admin.html' : 'dashboard.html');
+        throw new Error('wrong role');
+      }
+      return { session, profile, sb };
+    }
+
+    window.AC = { sb, getSession, getProfile, login, logout, requireAuth };
+    window.dispatchEvent(new Event('ac-ready'));
+  }
+})();
+
+// Helper: espera a que AC esté listo
+window.acReady = function(cb){
+  if(window.AC) cb();
+  else window.addEventListener('ac-ready', cb, { once:true });
+};
+
+</script>
+<style>
+body{min-height:100vh;display:grid;place-items:center;padding:30px;background:var(--night-0);}
+.bg{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(ellipse 60% 40% at 20% 20%,rgba(94,234,212,.10),transparent 60%),
+  radial-gradient(ellipse 50% 35% at 80% 80%,rgba(244,114,182,.10),transparent 60%),
+  var(--night-0);}
+.card{max-width:420px;width:100%;padding:38px 32px;background:linear-gradient(160deg,rgba(22,26,53,.85),rgba(10,12,31,.85));border:1px solid var(--border-strong);border-radius:var(--r-lg);}
+.mark{width:48px;height:48px;border-radius:14px;background:var(--grad-aurora);margin:0 auto 20px;}
+h1{font-family:var(--font-display);font-weight:800;font-size:1.6rem;text-align:center;color:var(--ink-0);margin-bottom:6px;letter-spacing:-.02em;}
+.sub{text-align:center;color:var(--ink-2);font-size:.9rem;margin-bottom:26px;}
+.fld{margin-bottom:14px;}
+.fld label{display:block;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px;}
+.fld input{width:100%;background:rgba(5,6,15,.6);border:1px solid var(--border);border-radius:9px;padding:12px 14px;color:var(--ink-0);font-family:var(--font-body);font-size:.95rem;outline:none;transition:.15s;}
+.fld input:focus{border-color:var(--aurora-teal);box-shadow:0 0 0 3px rgba(94,234,212,.15);}
+.btn{width:100%;padding:13px;border:none;border-radius:10px;background:var(--grad-aurora);color:#07071e;font-weight:700;font-family:var(--font-body);font-size:.95rem;cursor:pointer;margin-top:6px;transition:.15s;}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(94,234,212,.25);}
+.btn:disabled{opacity:.6;cursor:wait;}
+.err{margin-top:12px;padding:10px 14px;background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.25);border-radius:9px;color:var(--aurora-rose);font-size:.85rem;display:none;}
+.err.on{display:block;}
+.back{display:block;text-align:center;margin-top:18px;color:var(--ink-3);text-decoration:none;font-size:.85rem;}
+.back:hover{color:var(--ink-1);}
+</style>
+<link rel="icon" type="image/png" href="data:image/png;base64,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" />
+</head>
+<body>
+<div class="bg"></div>
+<form class="card" id="form">
+  <div class="mark"></div>
+  <h1>Iniciar sesión</h1>
+  <p class="sub">Accede a tu dashboard de Auroraclass</p>
+
+  <div class="fld"><label>Email</label><input id="email" type="email" required autocomplete="username" /></div>
+  <div class="fld"><label>Contraseña</label><input id="pass" type="password" required autocomplete="current-password" /></div>
+
+  <button class="btn" id="submitBtn" type="submit">Entrar</button>
+  <div class="err" id="err"></div>
+  <a href="index.html" class="back">← Volver al inicio</a>
+</form>
+
+<script>
+acReady(async () => {
+  // Si ya hay sesión, redirige
+  const profile = await AC.getProfile();
+  if(profile) location.replace(profile.role === 'admin' ? 'admin.html' : 'dashboard.html');
+});
+
+document.getElementById('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  const err = document.getElementById('err');
+  err.classList.remove('on');
+  btn.disabled = true; btn.textContent = 'Entrando…';
+
+  const email = document.getElementById('email').value.trim();
+  const pass = document.getElementById('pass').value;
+
+  const res = await AC.login(email, pass);
+  if(!res.ok){
+    err.textContent = res.error.includes('Invalid') ? 'Email o contraseña incorrectos.' : res.error;
+    err.classList.add('on');
+    btn.disabled = false; btn.textContent = 'Entrar';
+    return;
+  }
+  const profile = await AC.getProfile();
+  location.replace(profile?.role === 'admin' ? 'admin.html' : 'dashboard.html');
+});
+</script>
+</body>
+</html>
